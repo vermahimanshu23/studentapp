@@ -1,0 +1,227 @@
+<!-- my-attendance.html -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>My Attendance</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #eef2f7, #d9e7ff);
+            min-height: 100vh;
+        }
+
+        .main-card {
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        .top-box {
+            background: #0d6efd;
+            color: white;
+            padding: 30px;
+        }
+
+        .attendance-table th {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .badge {
+            padding: 10px 18px;
+            font-size: 14px;
+            border-radius: 20px;
+        }
+
+        .summary-card {
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <!-- TOP CARD -->
+
+        <div class="card shadow-lg main-card">
+
+            <div class="top-box text-center">
+
+                <h1>
+                    <i class="bi bi-calendar-check"></i>
+                    My Attendance
+                </h1>
+
+                <p class="mb-0">
+                    Track your attendance records easily
+                </p>
+
+            </div>
+
+
+            <div class="card-body p-5">
+
+                <!-- SUMMARY SECTION -->
+
+                <div class="row mb-5">
+
+                    <!-- PRESENT -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="card shadow-sm summary-card text-center p-4">
+
+                            <h3 class="text-success">
+                                ✅ Present
+                            </h3>
+
+                            <h2 th:text="${list.?[status=='Present'].size()}">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ABSENT -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="card shadow-sm summary-card text-center p-4">
+
+                            <h3 class="text-danger">
+                                ❌ Absent
+                            </h3>
+
+                            <h2 th:text="${list.?[status=='Absent'].size()}">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOTAL -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="card shadow-sm summary-card text-center p-4">
+
+                            <h3 class="text-primary">
+                                📚 Total Records
+                            </h3>
+
+                            <h2 th:text="${#lists.size(list)}">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover text-center align-middle attendance-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Course
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="a : ${list}">
+
+                                <td>
+
+                                    <strong th:text="${a.course.courseName}">
+                                    </strong>
+
+                                </td>
+
+                                <td>
+
+                                    <span th:if="${a.status == 'Present'}" class="badge bg-success">
+
+                                        Present
+
+                                    </span>
+
+                                    <span th:if="${a.status == 'Absent'}" class="badge bg-danger">
+
+                                        Absent
+
+                                    </span>
+
+                                </td>
+
+                                <td th:text="${a.date}">
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <div class="text-center mt-5">
+
+                    <a href="/dashboard" class="btn btn-primary px-5 py-2">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Back Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
